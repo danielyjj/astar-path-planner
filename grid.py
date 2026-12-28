@@ -36,3 +36,22 @@ for r in range(SIZE):
         else:
             print(".", end=" ")
     print()
+
+def get_neighbours(cell):
+    r, c = cell
+    moves = [(-1, 0), (1, 0), (0, -1), (0, 1)]  # up, down, left, right
+    neighbours = []
+
+    for dr, dc in moves:
+        nr = r + dr
+        nc = c + dc
+        inside = 0 <= nr < SIZE and 0 <= nc < SIZE
+        if inside and grid[nr][nc] == 0:
+            neighbours.append((nr, nc))
+
+    return neighbours
+
+
+print(get_neighbours((0, 0)))
+print(get_neighbours((2, 1)))
+print(get_neighbours((9, 9)))
