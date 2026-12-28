@@ -4,8 +4,12 @@ SIZE = 10
 WALL_CHANCE = 0.25
 SEED = 1
 
+START = (0, 0)
+GOAL = (SIZE - 1, SIZE - 1)
+
 random.seed(SEED)
 
+# build the grid: 0 = floor, 1 = wall
 grid = []
 for r in range(SIZE):
     row = []
@@ -16,13 +20,18 @@ for r in range(SIZE):
             row.append(0)
     grid.append(row)
 
-# keep the start and goal corners free
-grid[0][0] = 0
-grid[SIZE - 1][SIZE - 1] = 0
+# keep the start and goal free
+grid[START[0]][START[1]] = 0
+grid[GOAL[0]][GOAL[1]] = 0
 
-for row in grid:
-    for cell in row:
-        if cell == 1:
+# print the map
+for r in range(SIZE):
+    for c in range(SIZE):
+        if (r, c) == START:
+            print("S", end=" ")
+        elif (r, c) == GOAL:
+            print("G", end=" ")
+        elif grid[r][c] == 1:
             print("#", end=" ")
         else:
             print(".", end=" ")
